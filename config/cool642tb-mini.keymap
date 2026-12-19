@@ -116,7 +116,7 @@
         };
 
         THUMB_MO_L: THUMB_MO_L {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "nakano,behavior-hold-tap";
             label = "THUMB_MO_L";
             bindings = <&mo>, <&kp>;
 
