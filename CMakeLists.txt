@@ -71,6 +71,7 @@ if(CONFIG_NAKANO_SETTINGS)
     src/ball_rt.c
     src/gesture_rt.c
     src/am_exit.c
+    src/am_idle.c
     src/os_mode.c
   )
   set(NAKANO_SRC_DIR ${CMAKE_CURRENT_LIST_DIR} CACHE INTERNAL "")
