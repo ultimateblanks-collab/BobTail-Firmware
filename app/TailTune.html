@@ -524,6 +524,9 @@
       <div class="row"><label class="name">切り替わる動きの大きさ</label>
         <div class="ctl"><input type="range" data-key="tb.am_thr" min="0" max="50" step="1"><span class="val" data-show="tb.am_thr"></span><span class="val" data-segnote="tb.am_thr"></span></div>
         <div class="help">センサーが 1 回に読んだ動き（縦と横の量の合計）がこの値より大きいと、マウス用レイヤーに切り替わります。大きくすると、机の振動やキーを打ったときの小さなゆれでは切り替わりにくくなります。0 にすると少しでも動けば切り替わります。</div></div>
+      <div class="row"><label class="name">キー入力後に切り替えない時間</label>
+        <div class="ctl"><input type="range" data-key="tb.am_idle" min="0" max="1000" step="10"><span class="val" data-show="tb.am_idle" data-fmt="idle"></span><span class="val" data-segnote="tb.am_idle"></span></div>
+        <div class="help">キーを打ってからこの時間内は、ボールが動いてもマウス用レイヤーに切り替わりません（ポインタは動きます）。Ctrl や Shift などは数えません。0 にすると使いません。</div></div>
       <div class="row"><label class="name">戻り方</label>
         <div class="ctl" id="amExit" style="flex-direction:column;align-items:flex-start;gap:4px"></div>
         <div class="help">「時間では戻らない」にすると、上の時間は使いません。戻すには、クリックするか、キーマップに「マウスから戻る」キー（キーの一覧の「マウス」にあります）を置いてください。「マウスから戻って英語」「マウスから戻って日本語」は、戻ると同時に日本語入力をオフ・オンにします。「ほかのキー」は、マウス用レイヤーで「下のレイヤーと同じ」にしてあるキーのことです（Shift などは除くので、Shift を押しながらクリックできます）。</div></div>
@@ -2578,7 +2581,7 @@ async function loadAll() {
   }
   // ファームを作ったときの既定（右手の .conf で決まるもの）
   state.defs = {};
-  for (const k of ['tb.rot', 'tb.am_thr', 'tb.rate']) {
+  for (const k of ['tb.rot', 'tb.am_thr', 'tb.rate', 'tb.am_idle']) {
     if (state.values[k] === undefined) continue;
     const r = await link.cmd(`range ${k}`); const m = r && r.match(/^ok range \S+ -?\d+ -?\d+ (-?\d+)$/);
     if (m) state.defs[k] = Number(m[1]);
@@ -2604,6 +2607,7 @@ async function loadAll() {
    ========================================================================= */
 const FMT = {
   ms: v => `${(v / 1000).toFixed(v % 1000 ? 2 : 1)} 秒`,
+  idle: v => v === 0 ? '使わない' : `${v} ms`,
   accel: v => v === 0 ? 'なし' : String(v),
   off0: v => v === 0 ? '使わない' : String(v),
   mv: v => `${(v / 1000).toFixed(2)} V`,
@@ -3939,7 +3943,7 @@ $('macTest').onclick = () => mac.test();
 const PREVIEW_DEFAULTS = { 'tb.cpi': 600, 'tb.speed': 100, 'tb.accel': 0, 'tb.am_on': 1, 'tb.am_ms': 800, 'tb.scroll_div': 16, 'tb.scroll_inv': 0, 'tb.smart': 1, 'tb.awake': 0,
   'tb.squal_min': 0, 'tb.jitter': 0, 'enc.mode': 0, 'enc.inv': 0, 'enc.taps': 1, 'host.jis': 0, 'pwr.sleep_min': 0, 'bat.mode': 0, 'bat.min_mv': 1950, 'bat.max_mv': 2350,
   'bat.avg': 5, 'led.boot': 1, 'bat.report': 0, 'tb.am_layer': 4, 'tb.scr_modes': 1 << 10, 'tb.rot': 2,
-  'tb.hscroll_inv': 0, 'tb.am_thr': 2, 'tb.rate': 0,
+  'tb.hscroll_inv': 0, 'tb.am_thr': 2, 'tb.rate': 0, 'tb.am_idle': 200,
   'tb.snap': 0, 'tb.am_exit': 0, 'tb.bm_tick': 30, 'tb.gs_thr': 30, 'os.mac': 0, 'os.swap': 1, 'os.layer': 0, 'host.ime': 0 };
 const viewPicker = new KeyPicker($('kmpPick'));
 const preview = {

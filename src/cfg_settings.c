@@ -92,6 +92,7 @@ static const struct setting_def defs[NS_COUNT] = {
     [NS_TB_AM_EXIT] = {"tb.am_exit", 0, 7, 0, 1, nakano_trackball_settings_changed},
     [NS_TB_SCR_MODES] = {"tb.scr_modes", 0, 0x3FFFFFFF, TB_SCR_DEF, 1,
                          nakano_trackball_settings_changed},
+    [NS_TB_AM_IDLE] = {"tb.am_idle", 0, 1000, 200, 10, NULL},
     [NS_ENC_MODE] = {"enc.mode", 0, 7, 0, 1, NULL},
     [NS_ENC_INV] = {"enc.inv", 0, 1, 0, 1, NULL},
     [NS_ENC_TAPS] = {"enc.taps", 1, 5, 1, 1, NULL},
